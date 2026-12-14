@@ -102,6 +102,35 @@ canvas {
   opacity: 0.75;
 }
 
+#rotate .tap-cta {
+  display: none;
+  margin-top: 10px;
+  font-family: "Arial Black", Impact, "Segoe UI", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: #ffd21f;
+  opacity: 1;
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+body.can-lock #rotate {
+  cursor: pointer;
+}
+
+body.can-lock #rotate .tap-cta {
+  display: block;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 @keyframes tip {
   0%,
   18% {
@@ -117,6 +146,9 @@ canvas {
   #rotate .phone {
     animation: none;
     transform: rotate(90deg);
+  }
+  #rotate .tap-cta {
+    animation: none;
   }
 }
 

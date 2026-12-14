@@ -1513,6 +1513,93 @@
   function rotateBlocked() {
     return isTouch && portraitMq.matches && (coarseMq.matches || view.w <= 600);
   }
+
+  // Force landscape on mobile like a native game: fullscreen + Screen Orientation
+  // lock. Browsers require a user gesture, so this fires on the first tap.
+  const canForceLandscape = isTouch && coarseMq.matches && (() => {
+    try {
+      return !!(document.documentElement.requestFullscreen && screen.orientation && screen.orientation.lock);
+    } catch (_) {
+      return false;
+    }
+  })();
+  try { document.body.classList.toggle('can-lock', canForceLandscape); } catch (_) { /* no-op */ }
+  if (canForceLandscape) {
+    const t = document.getElementById('rotateTitle');
+    const s = document.getElementById('rotateSub');
+    if (t) t.textContent = 'Tap to play';
+    if (s) s.textContent = 'The game switches to landscape automatically.';
+  }
+
+  let immersiveOn = false;
+  let immersiveTries = 0;
+  let immersiveOptOut = false;
+  function lockLandscape() {
+    try {
+      if (!screen.orientation || !screen.orientation.lock) return;
+      const p = screen.orientation.lock('landscape');
+      if (p && p.catch) p.catch(() => { /* not supported here */ });
+    } catch (_) { /* not supported here */ }
+  }
+  function enterImmersive() {
+    if (!canForceLandscape) return;
+    const blocked = rotateBlocked();
+    // In landscape, only auto-enter once — don't fight a user who left fullscreen.
+    if (!blocked && (immersiveOn || immersiveOptOut)) return;
+    if (immersiveTries >= 3) return;
+    immersiveTries++;
+    const el = document.documentElement;
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        immersiveOn = true;
+        lockLandscape();
+        return;
+      }
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!req) {
+        immersiveOn = true;
+        lockLandscape();
+        return;
+      }
+      const p = el.requestFullscreen
+        ? el.requestFullscreen({ navigationUI: 'hide' })
+        : el.webkitRequestFullscreen();
+      if (p && p.then) {
+        p.then(() => {
+          immersiveOn = true;
+          immersiveOptOut = false;
+          lockLandscape();
+          setTimeout(resize, 200);
+        }).catch(() => { /* blocked — keep the rotate prompt */ });
+      } else {
+        immersiveOn = true;
+        immersiveOptOut = false;
+        lockLandscape();
+      }
+    } catch (_) { /* no-op */ }
+  }
+  function onFullscreenChange() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      immersiveOn = true;
+      immersiveOptOut = false;
+      immersiveTries = 0;
+      lockLandscape();
+    } else {
+      immersiveOn = false;
+      if (rotateBlocked()) {
+        immersiveTries = 0;
+        immersiveOptOut = false;
+      } else {
+        immersiveOptOut = true;
+      }
+    }
+    setTimeout(resize, 200);
+  }
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+  window.addEventListener('pointerdown', enterImmersive, { passive: true });
+  window.addEventListener('click', enterImmersive);
+
   function syncOrientation() {
     if (rotateBlocked()) {
       if (inGame() && !state.paused) { state.paused = true; state.orientationPaused = true; }
