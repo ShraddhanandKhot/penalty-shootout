@@ -22,16 +22,16 @@
     playerKeeper: { shirt: '#ff7a12', shorts: '#151515', socks: '#ff7a12', skin: '#d9a57b', hair: '#5a3b22', glove: '#ffffff' },
   };
 
-  // Selectable clubs. rating (1-5) drives opponent picking; level drives difficulty.
+  // Selectable national teams. rating (1-5) drives opponent picking; level drives difficulty.
   const TEAMS = [
-    { name: 'SHADOW FC', tag: 'SHW', rating: 1, shirt: '#151515', sash: '#ff7a12', shorts: '#111', socks: '#111', skin: '#d9a57b', hair: '#5a3b22', number: '#ff7a12', boot: '#f2f2f2', gk: '#3fe0e6', glove: '#b7f34a' },
-    { name: 'RIVER UTD', tag: 'RIV', rating: 1, shirt: '#0f8b8d', sash: '#eafffb', shorts: '#0b5d5f', socks: '#0f8b8d', skin: '#8d5a3b', hair: '#1a1009', number: '#eafffb', boot: '#111', gk: '#ff7a12', glove: '#ffffff' },
-    { name: 'EMBER CITY', tag: 'EMB', rating: 2, shirt: '#c1272d', sash: '#ffd21f', shorts: '#2b2b2b', socks: '#c1272d', skin: '#e0ac69', hair: '#3b2414', number: '#ffd21f', boot: '#f2f2f2', gk: '#2ecc71', glove: '#111111' },
-    { name: 'IRON WOLVES', tag: 'IRN', rating: 2, shirt: '#5d6d7e', sash: '#e5e8e8', shorts: '#2e4053', socks: '#5d6d7e', skin: '#c68642', hair: '#111111', number: '#e5e8e8', boot: '#ff7a12', gk: '#e74c3c', glove: '#ffffff' },
-    { name: 'STORM ROYALS', tag: 'STM', rating: 3, shirt: '#1f5fd1', sash: '#ffd21f', shorts: '#12325e', socks: '#1f5fd1', skin: '#f1c27d', hair: '#7a4a1d', number: '#ffd21f', boot: '#ffffff', gk: '#9b59b6', glove: '#ffd21f' },
-    { name: 'CRIMSON FC', tag: 'CRM', rating: 3, shirt: '#7b1e26', sash: '#f4c430', shorts: '#1a1a1a', socks: '#7b1e26', skin: '#8d5524', hair: '#2b1a0e', number: '#f4c430', boot: '#f4c430', gk: '#1abc9c', glove: '#111111' },
-    { name: 'NIGHT HAWKS', tag: 'HAW', rating: 4, shirt: '#5b2a86', sash: '#d7bde2', shorts: '#1c1030', socks: '#5b2a86', skin: '#ffdbac', hair: '#aa3333', number: '#d7bde2', boot: '#d7bde2', gk: '#e84393', glove: '#ffffff' },
-    { name: 'GOLDEN XI', tag: 'GLD', rating: 5, shirt: '#d4ac0d', sash: '#111111', shorts: '#111111', socks: '#d4ac0d', skin: '#5c3a21', hair: '#111111', number: '#111111', boot: '#ffffff', gk: '#2c3e50', glove: '#ffd21f' },
+    { name: 'BRAZIL', tag: 'BRA', rating: 5, shirt: '#ffdf00', sash: '#009c3b', shorts: '#002776', socks: '#ffffff', skin: '#8d5a3b', hair: '#1a1009', number: '#009c3b', boot: '#ffdf00', gk: '#5ad16b', glove: '#111111', flag: { type: 'brazil' } },
+    { name: 'ARGENTINA', tag: 'ARG', rating: 5, shirt: '#75aadb', sash: '#ffffff', shorts: '#111111', socks: '#ffffff', skin: '#e0ac69', hair: '#3b2414', number: '#0b2f6b', boot: '#111111', gk: '#2f7d4f', glove: '#ffffff', flag: { type: 'sun' } },
+    { name: 'FRANCE', tag: 'FRA', rating: 5, shirt: '#002654', sash: '#ed2939', shorts: '#ffffff', socks: '#ed2939', skin: '#8d5524', hair: '#111111', number: '#ffffff', boot: '#ffffff', gk: '#e8e8e8', glove: '#111111', flag: { type: 'v', colors: ['#002395', '#ffffff', '#ed2939'] } },
+    { name: 'SPAIN', tag: 'ESP', rating: 4, shirt: '#c60b1e', sash: '#ffc400', shorts: '#003da5', socks: '#c60b1e', skin: '#f1c27d', hair: '#7a4a1d', number: '#ffc400', boot: '#ffffff', gk: '#3fe0e6', glove: '#ffffff', flag: { type: 'h', colors: ['#aa151b', '#f1bf00', '#aa151b'] } },
+    { name: 'GERMANY', tag: 'GER', rating: 4, shirt: '#ffffff', sash: '#111111', shorts: '#111111', socks: '#ffffff', skin: '#ffdbac', hair: '#d9b25f', number: '#111111', boot: '#111111', gk: '#2ecc71', glove: '#ffffff', flag: { type: 'h', colors: ['#000000', '#dd0000', '#ffce00'] } },
+    { name: 'ENGLAND', tag: 'ENG', rating: 4, shirt: '#ffffff', sash: '#c8102e', shorts: '#0b1f4b', socks: '#ffffff', skin: '#c68642', hair: '#4a2c12', number: '#0b1f4b', boot: '#ffffff', gk: '#7ee04a', glove: '#111111', flag: { type: 'cross' } },
+    { name: 'PORTUGAL', tag: 'POR', rating: 4, shirt: '#c8102e', sash: '#006847', shorts: '#006847', socks: '#c8102e', skin: '#8d5a3b', hair: '#1a1009', number: '#ffd21f', boot: '#ffd21f', gk: '#9ccf3c', glove: '#111111', flag: { type: 'portugal' } },
+    { name: 'NETHERLANDS', tag: 'NED', rating: 4, shirt: '#f36c21', sash: '#ffffff', shorts: '#111111', socks: '#f36c21', skin: '#ffdbac', hair: '#aa3333', number: '#111111', boot: '#111111', gk: '#1f5fd1', glove: '#ffffff', flag: { type: 'h', colors: ['#ae1c28', '#ffffff', '#21468b'] } },
   ];
 
   function teamKits(t) {
@@ -51,6 +51,24 @@
   const easeOutBack = (t) => 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2);
   const sum = (arr) => arr.reduce((a, b) => a + (b ? 1 : 0), 0);
   const hit = (r, p) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
+  const hitPad = (r, p, pad) => p.x >= r.x - pad && p.x <= r.x + r.w + pad && p.y >= r.y - pad && p.y <= r.y + r.h + pad;
+
+  const isTouch = (() => {
+    try {
+      return window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+    } catch (_) {
+      return 'ontouchstart' in window;
+    }
+  })();
+  try { document.body.classList.toggle('touch', isTouch); } catch (_) { /* no-op */ }
+
+  // Light haptics on phones/tablets (silently ignored where unsupported).
+  function vibrate(pattern) {
+    if (!isTouch) return;
+    try {
+      if (navigator.vibrate) navigator.vibrate(pattern);
+    } catch (_) { /* no-op */ }
+  }
 
   function rr(g, x, y, w, h, r) {
     r = Math.min(r, w / 2, h / 2);
@@ -74,18 +92,27 @@
   // ───────────────────────── Canvas setup ─────────────────────────
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
-  let scale = 1;
+  const stage = document.getElementById('stage') || document.body;
+  // The canvas fills the whole screen; the 16:9 world is centred inside it.
+  // Letterbox bands are painted with stretched edge slices of the pitch art.
+  const view = { w: W, h: H, s: 1, ox: 0, oy: 0, dpr: 1 };
   function resize() {
-    const dpr = window.devicePixelRatio || 1;
-    const s = Math.min(window.innerWidth / W, window.innerHeight / H);
-    const cw = Math.floor(W * s), ch = Math.floor(H * s);
-    canvas.style.width = cw + 'px';
-    canvas.style.height = ch + 'px';
-    canvas.width = Math.floor(cw * dpr);
-    canvas.height = Math.floor(ch * dpr);
-    scale = s * dpr;
+    const rect = stage.getBoundingClientRect();
+    const vw = Math.max(1, rect.width || window.innerWidth);
+    const vh = Math.max(1, rect.height || window.innerHeight);
+    const s = Math.min(vw / W, vh / H);
+    // Cap DPR and total backing pixels: high-DPR phones and ultrawides are costly.
+    const budget = 8400000;
+    const dpr = Math.max(0.6, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(budget / (vw * vh))));
+    canvas.style.width = vw + 'px';
+    canvas.style.height = vh + 'px';
+    canvas.width = Math.max(1, Math.round(vw * dpr));
+    canvas.height = Math.max(1, Math.round(vh * dpr));
+    Object.assign(view, { w: vw, h: vh, s, ox: (vw - W * s) / 2, oy: (vh - H * s) / 2, dpr });
   }
   window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
   resize();
 
   function offscreen(w, h) {
@@ -304,6 +331,7 @@
     phaseT: 0,
     time: 0,
     paused: false,
+    orientationPaused: false,
     shots: { player: [], cpu: [] },
     points: 0,
     aim: { x: GOAL.cx + 180, y: 120 },
@@ -354,7 +382,7 @@
   function selectTeam(i) {
     state.teamIdx = i;
     state.team = TEAMS[i];
-    save('pen_team', i);
+    save('pen_team_v2', i);
     pickOpponent();
     Sound.tone('square', 520, 780, 0.08, 0.18);
   }
@@ -364,7 +392,7 @@
   // boot: restore saved progress and set up the first matchup
   state.level = loadInt('pen_level', 1, 1, 99);
   state.points = loadInt('pen_points', 0, 0, 99999999);
-  state.teamIdx = loadInt('pen_team', 0, 0, TEAMS.length - 1);
+  state.teamIdx = loadInt('pen_team_v2', 0, 0, TEAMS.length - 1);
   state.team = TEAMS[state.teamIdx];
   pickOpponent();
   buildMatch();
@@ -605,6 +633,7 @@
     });
     state.kickTime = state.time;
     Sound.kick();
+    vibrate(14);
     setPhase('flight');
   }
 
@@ -697,7 +726,7 @@
     state.banner = { text, color, t: 0 };
 
     const good = shooting ? scored : !scored;
-    if (good) state.celebrate = 1.8;
+    if (good) { state.celebrate = 1.8; vibrate([18, 30, 22]); } else vibrate(45);
     if (outcome === 'goal') Sound.cheer();
     else if (outcome === 'save') { Sound.save(); if (!shooting) Sound.cheer(); }
     else if (outcome === 'post') Sound.post();
@@ -1009,7 +1038,8 @@
     circle(ctx, rx, ry, 10);
     // power meter
     if (state.phase === 'power') {
-      const bx = 690, by = 500, bw = 20, bh = 130;
+      const bx = 780, by = 486, bw = 26, bh = 154;
+      textOutlined('POWER', bx + bw / 2, by - 16, `900 15px ${FONT}`, '#fff', 4);
       ctx.fillStyle = 'rgba(0,0,0,0.55)';
       rr(ctx, bx - 4, by - 4, bw + 8, bh + 8, 8);
       ctx.fill();
@@ -1045,16 +1075,16 @@
     ctx.restore();
   }
 
-  function textOutlined(text, x, y, font, fill, strokeW = 6, align = 'center') {
+  function textOutlined(text, x, y, font, fill, strokeW = 6, align = 'center', maxWidth) {
     ctx.font = font;
     ctx.textAlign = align;
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
     ctx.strokeStyle = 'rgba(0,0,0,0.75)';
     ctx.lineWidth = strokeW;
-    ctx.strokeText(text, x, y);
+    ctx.strokeText(text, x, y, maxWidth);
     ctx.fillStyle = fill;
-    ctx.fillText(text, x, y);
+    ctx.fillText(text, x, y, maxWidth);
   }
 
   function drawMenuIcon() {
@@ -1121,19 +1151,20 @@
     const inPlay = !['menu', 'over'].includes(state.phase);
     dots(state.shots.player, 556, inPlay && state.turn === 'shoot');
     dots(state.shots.cpu, 684, inPlay && state.turn === 'keep');
-    const row = (name, score, y) => {
+    const row = (name, score, y, flag) => {
       ctx.fillStyle = 'rgba(25,70,15,0.82)';
       rr(ctx, x0, y, w, 44, 22);
       ctx.fill();
       ctx.fillStyle = '#9ccf3c';
       rr(ctx, x0 + w - 82, y, 82, 44, 22);
       ctx.fill();
+      if (flag) drawFlag(flag, x0 + 10, y + 7, 34, 30);
       textOutlined(name, x0 + w - 96, y + 23, `900 30px ${FONT}`, '#fff', 4, 'right');
       textOutlined(String(score), x0 + w - 41, y + 23, `900 30px ${FONT}`, '#fff', 4, 'center');
     };
     const showVs = state.phase === 'over' && state.resultVs ? state.resultVs : state.opponent;
-    row(state.team ? state.team.tag : 'YOU', sum(state.shots.player), 580);
-    row(showVs ? showVs.tag : 'CPU', sum(state.shots.cpu), 632);
+    row(state.team ? state.team.tag : 'YOU', sum(state.shots.player), 580, state.team && state.team.flag);
+    row(showVs ? showVs.tag : 'CPU', sum(state.shots.cpu), 632, showVs && showVs.flag);
   }
 
   function drawHUD() {
@@ -1146,21 +1177,21 @@
       const round = Math.max(state.shots.player.length, state.shots.cpu.length) + (state.turn === 'shoot' ? 1 : 0);
       const sudden = round > 5;
       const label = (state.turn === 'shoot' ? 'YOUR KICK' : "YOU'RE IN GOAL") + ` · ${sudden ? 'SUDDEN DEATH' : 'ROUND ' + round}`;
-      ctx.font = `900 18px ${FONT}`;
+      ctx.font = `900 ${isTouch ? 20 : 18}px ${FONT}`;
       const tw = ctx.measureText(label).width + 36;
       ctx.fillStyle = state.turn === 'shoot' ? 'rgba(20,20,20,0.82)' : 'rgba(255,122,18,0.92)';
-      rr(ctx, 640 - tw / 2, 4, tw, 30, 15);
+      rr(ctx, 640 - tw / 2, 4, tw, 32, 16);
       ctx.fill();
       ctx.fillStyle = '#fff';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(label, 640, 20);
+      ctx.fillText(label, 640, 21);
 
       let hint = '';
-      if (state.phase === 'aim') hint = 'Move to aim  ·  Hold click / Space to power  ·  Release to shoot';
-      else if (state.phase === 'power') hint = 'Release inside the white box — too much power and it flies over';
-      else if (state.turn === 'keep' && !keeper.dived && state.phase !== 'result') hint = 'Click in the goal to dive (or ← → ↑ ↓)  ·  Wait for the kick!';
-      if (hint) textOutlined(hint, 640, 702, `800 17px ${FONT}`, '#fff', 4);
+      if (state.phase === 'aim') hint = isTouch ? 'HOLD & DRAG TO AIM  ·  RELEASE TO SHOOT' : 'Move to aim  ·  Hold click / Space to power  ·  Release to shoot';
+      else if (state.phase === 'power') hint = isTouch ? 'RELEASE IN THE WHITE BOX — TOO MUCH SAILS OVER' : 'Release inside the white box — too much power and it flies over';
+      else if (state.turn === 'keep' && !keeper.dived && state.phase !== 'result') hint = isTouch ? 'TAP WHERE YOU WANT TO DIVE — TIME IT RIGHT!' : 'Click in the goal to dive (or ← → ↑ ↓)  ·  Wait for the kick!';
+      if (hint) textOutlined(hint, 640, 702, `800 ${isTouch ? 20 : 17}px ${FONT}`, '#fff', 4);
     }
 
     if (state.banner && state.banner.t < 1.8) {
@@ -1193,6 +1224,71 @@
     }
   }
 
+  function drawFlag(flag, x, y, w, h) {
+    if (!flag) return;
+    const bands = (colors, dir) => {
+      const n = colors.length;
+      for (let i = 0; i < n; i++) {
+        ctx.fillStyle = colors[i];
+        if (dir === 'v') ctx.fillRect(x + (w * i) / n, y, w / n + 0.5, h);
+        else ctx.fillRect(x, y + (h * i) / n, w, h / n + 0.5);
+      }
+    };
+    const cx = x + w / 2, cy = y + h / 2;
+    ctx.save();
+    rr(ctx, x, y, w, h, 3);
+    ctx.clip();
+    switch (flag.type) {
+      case 'brazil':
+        ctx.fillStyle = '#009c3b';
+        ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = '#ffdf00';
+        poly(ctx, [cx, y + h * 0.12, x + w * 0.9, cy, cx, y + h * 0.88, x + w * 0.1, cy]);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#002776';
+        circle(ctx, cx, cy, Math.min(w, h) * 0.22);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(1, h * 0.05);
+        ctx.beginPath();
+        ctx.arc(cx, cy, Math.min(w, h) * 0.15, 0, Math.PI * 2);
+        ctx.stroke();
+        break;
+      case 'sun':
+        bands(['#74acdf', '#ffffff', '#74acdf'], 'h');
+        ctx.fillStyle = '#f6b40e';
+        circle(ctx, cx, cy, Math.min(w, h) * 0.17);
+        break;
+      case 'cross':
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = '#c8102e';
+        {
+          const t = Math.max(3, w * 0.16);
+          ctx.fillRect(cx - t / 2, y, t, h);
+          ctx.fillRect(x, cy - t / 2, w, t);
+        }
+        break;
+      case 'portugal':
+        ctx.fillStyle = '#006847';
+        ctx.fillRect(x, y, w * 0.4, h);
+        ctx.fillStyle = '#c8102e';
+        ctx.fillRect(x + w * 0.4, y, w * 0.6, h);
+        ctx.fillStyle = '#ffd21f';
+        circle(ctx, x + w * 0.4, cy, Math.min(w, h) * 0.24);
+        ctx.fillStyle = '#c8102e';
+        circle(ctx, x + w * 0.4, cy, Math.min(w, h) * 0.12);
+        break;
+      default:
+        bands(flag.colors || ['#ffffff'], flag.type === 'v' ? 'v' : 'h');
+    }
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+    ctx.lineWidth = 1.5;
+    rr(ctx, x, y, w, h, 3);
+    ctx.stroke();
+  }
+
   function drawTeamCard(t, x, y, w, h, selected) {
     const hover = hit({ x, y, w, h }, mouse);
     ctx.fillStyle = selected ? 'rgba(255,122,18,0.22)' : hover ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.45)';
@@ -1203,7 +1299,7 @@
     rr(ctx, x, y, w, h, 14);
     ctx.stroke();
     // mini jersey
-    const jx = x + 16, jy = y + 20, jw = 58, jh = 88;
+    const jx = x + 14, jy = y + 24, jw = 56, jh = 88;
     ctx.fillStyle = t.shirt;
     rr(ctx, jx, jy, jw, jh, 9);
     ctx.fill();
@@ -1219,10 +1315,12 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('10', jx + jw / 2, jy + jh / 2 + 2);
+    // flag badge
+    drawFlag(t.flag, x + w - 60, y + 8, 46, 22);
     // name + rating
-    textOutlined(t.name, x + 86, y + 36, `900 21px ${FONT}`, '#fff', 4, 'left');
-    drawStars(x + 86, y + 66, t.rating);
-    textOutlined(`RATING ${t.rating}/5`, x + 86, y + 96, `800 15px ${FONT}`, 'rgba(255,255,255,0.75)', 3, 'left');
+    textOutlined(t.name, x + 84, y + 42, `900 22px ${FONT}`, '#fff', 4, 'left', w - 150);
+    drawStars(x + 84, y + 74, t.rating);
+    textOutlined(`RATING ${t.rating}/5`, x + 84, y + 104, `800 14px ${FONT}`, 'rgba(255,255,255,0.75)', 3, 'left');
   }
 
   function drawVsPanel(cx, y) {
@@ -1238,14 +1336,9 @@
       const tx = isLeft ? x + 30 : x + w - 30;
       const align = isLeft ? 'left' : 'right';
       textOutlined(isLeft ? 'YOU' : 'OPPONENT · AUTO-PICKED', tx, y + 22, `900 14px ${FONT}`, isLeft ? '#ff7a12' : '#ff5a4a', 3, align);
-      textOutlined(t.name, tx, y + 54, `900 28px ${FONT}`, '#fff', 4, align);
-      ctx.fillStyle = t.shirt;
-      rr(ctx, isLeft ? x + 30 : x + w - 62, y + 68, 32, 16, 4);
-      ctx.fill();
-      ctx.strokeStyle = t.sash;
-      ctx.lineWidth = 4;
-      stroke(ctx, [isLeft ? x + 32 : x + w - 60, y + 82, isLeft ? x + 60 : x + w - 32, y + 70]);
-      drawStars(isLeft ? x + 74 : x + w - 30, y + 76, t.rating, isLeft ? 'left' : 'right');
+      textOutlined(t.name, tx, y + 50, `900 26px ${FONT}`, '#fff', 4, align);
+      drawFlag(t.flag, isLeft ? x + 30 : x + w - 74, y + 64, 44, 26);
+      drawStars(isLeft ? x + 84 : x + w - 84, y + 77, t.rating, isLeft ? 'left' : 'right');
     };
     side(state.team, true);
     textOutlined('VS', cx, y + h / 2, `italic 900 44px ${FONT}`, '#ffd21f', 8);
@@ -1253,14 +1346,12 @@
   }
 
   function drawMenu() {
-    ctx.fillStyle = 'rgba(4,18,9,0.78)';
-    ctx.fillRect(0, 0, W, H);
     textOutlined('PENALTY SHOOTOUT', 640, 60, `italic 900 62px ${FONT}`, '#ffd21f', 12);
     textOutlined(`LEVEL ${state.level}   ·   POINTS ${state.points}   ·   WIN TO LEVEL UP`, 640, 114, `800 22px ${FONT}`, '#9ccf3c', 4);
-    textOutlined('CHOOSE YOUR TEAM', 640, 150, `900 24px ${FONT}`, '#fff', 5);
+    textOutlined('CHOOSE YOUR NATION', 640, 150, `900 24px ${FONT}`, '#fff', 5);
     uiButtons = [];
-    const cw = 252, ch = 128, gap = 16, cols = 4;
-    const x0 = (W - (cols * cw + (cols - 1) * gap)) / 2, y0 = 170;
+    const cw = 290, ch = 138, gap = 14, cols = 4;
+    const x0 = (W - (cols * cw + (cols - 1) * gap)) / 2, y0 = 168;
     TEAMS.forEach((t, i) => {
       const x = x0 + (i % cols) * (cw + gap);
       const y = y0 + Math.floor(i / cols) * (ch + gap);
@@ -1269,8 +1360,8 @@
     });
     const vy = y0 + 2 * (ch + gap) + 8;
     drawVsPanel(640, vy);
-    const bw = 300, bh = 58, bx = 640 - bw / 2, by = vy + 112;
-    const hover = hit({ x: bx, y: by, w: bw, h: bh }, mouse);
+    const bw = 320, bh = 62, bx = 640 - bw / 2, by = vy + 108;
+    const hover = hitPad({ x: bx, y: by, w: bw, h: bh }, mouse, isTouch ? 8 : 0);
     ctx.fillStyle = 'rgba(0,0,0,0.4)';
     rr(ctx, bx, by + 5, bw, bh, 29);
     ctx.fill();
@@ -1279,13 +1370,16 @@
     ctx.fill();
     textOutlined('START MATCH', bx + bw / 2, by + bh / 2 + 1, `900 30px ${FONT}`, '#fff', 4);
     uiButtons.push({ x: bx, y: by, w: bw, h: bh, action: newGame });
-    textOutlined('AIM & HOLD to power up  ·  RELEASE inside the white box to shoot  ·  DIVE to keep', 640, 672, `800 16px ${FONT}`, 'rgba(255,255,255,0.9)', 4);
-    textOutlined('Opponent scales with your level — higher levels face stronger, sharper keepers and strikers', 640, 700, `800 16px ${FONT}`, 'rgba(255,255,255,0.8)', 4);
+    if (isTouch) {
+      textOutlined('DRAG TO AIM  ·  RELEASE TO SHOOT  ·  TAP TO DIVE', 640, 676, `800 20px ${FONT}`, 'rgba(255,255,255,0.92)', 4);
+      textOutlined('WIN MATCHES TO LEVEL UP — STRONGER NATIONS AWAIT', 640, 706, `800 18px ${FONT}`, 'rgba(255,255,255,0.8)', 4);
+    } else {
+      textOutlined('AIM & HOLD to power up  ·  RELEASE inside the white box to shoot  ·  DIVE to keep', 640, 672, `800 16px ${FONT}`, 'rgba(255,255,255,0.9)', 4);
+      textOutlined('Opponent scales with your level — higher levels face stronger, sharper keepers and strikers', 640, 700, `800 16px ${FONT}`, 'rgba(255,255,255,0.8)', 4);
+    }
   }
 
   function drawOverlay(title, lines, buttons, titleColor = '#ffd21f') {
-    ctx.fillStyle = 'rgba(4,18,9,0.72)';
-    ctx.fillRect(0, 0, W, H);
     const top = 360 - (lines.length * 34 + 200) / 2;
     textOutlined(title, 640, top + 40, `italic 900 76px ${FONT}`, titleColor, 12);
     lines.forEach((l, i) => {
@@ -1297,7 +1391,7 @@
     const total = buttons.length * bw + (buttons.length - 1) * gap;
     buttons.forEach((b, i) => {
       const x = 640 - total / 2 + i * (bw + gap), y = top + 130 + lines.length * 34;
-      const hover = hit({ x, y, w: bw, h: bh }, mouse);
+      const hover = hitPad({ x, y, w: bw, h: bh }, mouse, isTouch ? 6 : 0);
       ctx.fillStyle = 'rgba(0,0,0,0.4)';
       rr(ctx, x, y + 5, bw, bh, 31);
       ctx.fill();
@@ -1310,9 +1404,35 @@
   }
 
   function render() {
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.clearRect(0, 0, W, H);
+    const { w: vw, h: vh, s, ox, oy, dpr } = view;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, vw, vh);
     const bounce = state.celebrate > 0 ? Math.abs(Math.sin(state.time * 14)) * 5 : 0;
+    const ww = W * s, wh = H * s;
+    const aw = crowdArt.width;
+
+    // Fill letterbox bands with stretched edge slices so phones get a full-bleed pitch.
+    if (ox > 0.5) {
+      const cy = oy + (-10 - bounce) * s, chh = 175 * s;
+      ctx.drawImage(crowdArt, 0, 0, 2, crowdArt.height, 0, cy, ox + 1, chh);
+      ctx.drawImage(crowdArt, aw - 2, 0, 2, crowdArt.height, ox + ww - 1, cy, ox + 1, chh);
+      ctx.drawImage(fieldArt, 0, 0, 2, fieldArt.height, 0, oy, ox + 1, wh);
+      ctx.drawImage(fieldArt, aw - 2, 0, 2, fieldArt.height, ox + ww - 1, oy, ox + 1, wh);
+    }
+    if (oy > 0.5) {
+      ctx.fillStyle = '#1b3324';
+      ctx.fillRect(0, 0, vw, oy + 1);
+      const pg = ctx.createLinearGradient(0, oy + wh, 0, vh);
+      pg.addColorStop(0, '#449f2e');
+      pg.addColorStop(1, '#3a8c27');
+      ctx.fillStyle = pg;
+      ctx.fillRect(0, oy + wh - 1, vw, oy + 1);
+    }
+
+    // World at its native 16:9 geometry.
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(s, s);
     ctx.drawImage(crowdArt, 0, -10 - bounce, W, 175);
     ctx.drawImage(fieldArt, 0, 0, W, H);
     ctx.drawImage(netArt, 0, 0, W, H);
@@ -1324,6 +1444,18 @@
     drawShooter();
     drawAim();
     drawHUD();
+    ctx.restore();
+
+    // Full-screen shade under menu / result / pause panels.
+    const overlay = state.phase === 'menu' || state.phase === 'over' || state.paused;
+    if (overlay) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = state.phase === 'menu' ? 'rgba(4,18,9,0.78)' : 'rgba(4,18,9,0.72)';
+      ctx.fillRect(0, 0, vw, vh);
+      ctx.save();
+      ctx.translate(ox, oy);
+      ctx.scale(s, s);
+    }
 
     uiButtons = [];
     if (state.phase === 'menu') {
@@ -1362,27 +1494,64 @@
         { label: 'CHANGE TEAM', action: () => { state.paused = false; toMenu(); } },
       ], '#fff');
     }
+    if (overlay) ctx.restore();
   }
 
   // ───────────────────────── Input ─────────────────────────
   function toLogical(e) {
     const r = canvas.getBoundingClientRect();
-    return { x: ((e.clientX - r.left) * W) / r.width, y: ((e.clientY - r.top) * H) / r.height };
+    const vx = ((e.clientX - r.left) * view.w) / r.width;
+    const vy = ((e.clientY - r.top) * view.h) / r.height;
+    return { x: (vx - view.ox) / view.s, y: (vy - view.oy) / view.s };
   }
   const overlayActive = () => state.phase === 'menu' || state.phase === 'over' || state.paused;
   const inGame = () => !['menu', 'over'].includes(state.phase);
 
+  // Portrait phones get a rotate prompt; pause so no shot is lost while turning.
+  const portraitMq = window.matchMedia('(orientation: portrait)');
+  const coarseMq = window.matchMedia('(pointer: coarse)');
+  function rotateBlocked() {
+    return isTouch && portraitMq.matches && (coarseMq.matches || view.w <= 600);
+  }
+  function syncOrientation() {
+    if (rotateBlocked()) {
+      if (inGame() && !state.paused) { state.paused = true; state.orientationPaused = true; }
+    } else if (state.orientationPaused) {
+      state.orientationPaused = false;
+      if (inGame()) state.paused = false;
+    }
+    resize();
+  }
+  try {
+    portraitMq.addEventListener('change', syncOrientation);
+    coarseMq.addEventListener('change', syncOrientation);
+  } catch (_) {
+    try { portraitMq.addListener(syncOrientation); } catch (__) { /* old browsers */ }
+  }
+  window.addEventListener('orientationchange', () => setTimeout(syncOrientation, 150));
+  syncOrientation();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && inGame() && !state.paused) state.paused = true;
+  });
+
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('dblclick', (e) => e.preventDefault());
+  document.addEventListener('gesturestart', (e) => e.preventDefault());
+
   canvas.addEventListener('pointerdown', (e) => {
+    if (e.cancelable) e.preventDefault();
     Sound.init();
     const p = toLogical(e);
     Object.assign(mouse, p);
     pointerDown = true;
     try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-    if (hit(MENU_BTN, p)) { if (inGame()) state.paused = !state.paused; return; }
-    if (hit(SOUND_BTN, p)) { Sound.toggle(); return; }
+    const pad = isTouch ? 10 : 0;
+    if (hitPad(MENU_BTN, p, pad)) { if (inGame()) state.paused = !state.paused; return; }
+    if (hitPad(SOUND_BTN, p, pad)) { Sound.toggle(); return; }
     if (overlayActive()) {
-      const b = uiButtons.find((b) => hit(b, p));
-      if (b) b.action();
+      const b = uiButtons.find((b) => hitPad(b, p, isTouch ? 6 : 0));
+      if (b) { vibrate(8); b.action(); }
       return;
     }
     if (state.turn === 'shoot' && state.phase === 'aim') {
